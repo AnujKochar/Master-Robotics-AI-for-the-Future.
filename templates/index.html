@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoRobotics | Full-Stack Robotics Academy</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader">
+            <div class="gear"><i class="fas fa-cog"></i></div>
+            <div class="gear2"><i class="fas fa-cog"></i></div>
+            <div class="robot-loader"><i class="fas fa-robot"></i></div>
+            <p>Connecting to Server...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-microchip"></i>
+                <span>Neo<span class="highlight">Robotics</span></span>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#blog" class="nav-link">Blog+</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#contact" class="btn-small">Enroll Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <canvas id="particleCanvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content" data-aos="fade-up">
+            <div class="hero-badge">
+                <i class="fas fa-robot"></i> Full-Stack Platform with Database
+            </div>
+            <h1 class="hero-title">
+                Master the <span class="gradient-text">Future</span><br> of Robotics & AI
+            </h1>
+            <p class="hero-subtitle">Join 50,000+ innovators building intelligent machines. All data is stored securely in our database.</p>
+
+            <div class="hero-stats" id="liveStats">
+                <div class="stat">
+                    <span class="stat-number" id="statStudents">0</span>
+                    <span class="stat-label">K+ Students</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="statEnquiries">0</span>
+                    <span class="stat-label">Enquiries</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="statSubscribers">0</span>
+                    <span class="stat-label">Subscribers</span>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#courses" class="btn-primary glow">
+                    <i class="fas fa-rocket"></i> Start Learning
+                </a>
+                <a href="#contact" class="btn-outline">
+                    <i class="fas fa-database"></i> Submit Enquiry
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <p>Scroll</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Why Choose Us</span>
+                <h2 class="section-title">Full-Stack <span class="gradient-text">Education</span></h2>
+                <p class="section-subtitle">All your enquiries and enrollments are saved in our secure database</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="card-icon"><i class="fas fa-database"></i></div>
+                    <h3>Database Storage</h3>
+                    <p>All contact forms and enrollments are permanently stored in SQLite database.</p>
+                    <div class="card-hover"></div>
+                </div>
+                <div class="about-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="card-icon"><i class="fas fa-server"></i></div>
+                    <h3>Flask Backend</h3>
+                    <p>Robust Python backend with RESTful APIs for seamless data management.</p>
+                    <div class="card-hover"></div>
+                </div>
+                <div class="about-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Real-time Stats</h3>
+                    <p>Live statistics dashboard showing total enquiries and subscribers.</p>
+                    <div class="card-hover"></div>
+                </div>
+                <div class="about-card" data-aos="flip-left" data-aos-delay="400">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Secure Data</h3>
+                    <p>Your information is securely stored with SQLAlchemy ORM protection.</p>
+                    <div class="card-hover"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Our Programs</span>
+                <h2 class="section-title">Cutting-Edge <span class="gradient-text">Courses</span></h2>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card" data-aos="zoom-in-up" data-aos-delay="100">
+                    <div class="course-badge">Popular</div>
+                    <div class="course-icon"><i class="fas fa-child"></i></div>
+                    <h3>RoboKids</h3>
+                    <p>Introduction to robotics using Scratch, LEGO Mindstorms & basic sensors.</p>
+                    <div class="course-details">
+                        <span><i class="far fa-clock"></i> 8 Weeks</span>
+                        <span><i class="fas fa-tachometer-alt"></i> Beginner</span>
+                    </div>
+                    <div class="course-price">$249</div>
+                    <button class="btn-course" data-course="RoboKids">Enroll Now →</button>
+                </div>
+                <div class="course-card" data-aos="zoom-in-up" data-aos-delay="200">
+                    <div class="course-badge">Trending</div>
+                    <div class="course-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI & ROS Mastery</h3>
+                    <p>Master Robot Operating System, Computer Vision, and Reinforcement Learning.</p>
+                    <div class="course-details">
+                        <span><i class="far fa-clock"></i> 16 Weeks</span>
+                        <span><i class="fas fa-tachometer-alt"></i> Advanced</span>
+                    </div>
+                    <div class="course-price">$599</div>
+                    <button class="btn-course" data-course="AI & ROS Mastery">Enroll Now →</button>
+                </div>
+                <div class="course-card" data-aos="zoom-in-up" data-aos-delay="300">
+                    <div class="course-badge">Best Seller</div>
+                    <div class="course-icon"><i class="fas fa-industry"></i></div>
+                    <h3>Industrial Automation</h3>
+                    <p>Arduino, PLC programming, robotic arms, and IoT integration.</p>
+                    <div class="course-details">
+                        <span><i class="far fa-clock"></i> 12 Weeks</span>
+                        <span><i class="fas fa-tachometer-alt"></i> Intermediate</span>
+                    </div>
+                    <div class="course-price">$449</div>
+                    <button class="btn-course" data-course="Industrial Automation">Enroll Now →</button>
+                </div>
+                <div class="course-card" data-aos="zoom-in-up" data-aos-delay="400">
+                    <div class="course-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Embedded Systems</h3>
+                    <p>STM32, RTOS, PCB design, and firmware development.</p>
+                    <div class="course-details">
+                        <span><i class="far fa-clock"></i> 10 Weeks</span>
+                        <span><i class="fas fa-tachometer-alt"></i> Intermediate</span>
+                    </div>
+                    <div class="course-price">$399</div>
+                    <button class="btn-course" data-course="Embedded Systems">Enroll Now →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Success Stories</span>
+                <h2 class="section-title">What Our <span class="gradient-text">Students Say</span></h2>
+            </div>
+            <div class="swiper testimonial-slider" data-aos="zoom-in">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p>"The AI & ROS course transformed my career. Now I work at a robotics startup!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sarah">
+                                <div>
+                                    <h4>Sarah Chen</h4>
+                                    <span>Robotics Engineer</span>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p>"The hands-on projects and community support are amazing! Highly recommended."</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael">
+                                <div>
+                                    <h4>Michael Rodriguez</h4>
+                                    <span>PhD Student, MIT</span>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p>"My son loves RoboKids! He's now winning robotics competitions."</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="David">
+                                <div>
+                                    <h4>David Thompson</h4>
+                                    <span>Parent</span>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Latest Insights</span>
+                <h2 class="section-title">Robotics <span class="gradient-text">Blog+</span></h2>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card" data-aos="fade-right">
+                    <div class="blog-img"><i class="fas fa-newspaper"></i></div>
+                    <div class="blog-content">
+                        <span class="blog-date">Jan 15, 2025</span>
+                        <h3>Top 10 Robotics Trends in 2025</h3>
+                        <p>From humanoids to swarm robotics — what's shaping the future...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                <div class="blog-card" data-aos="fade-right" data-aos-delay="100">
+                    <div class="blog-img"><i class="fas fa-chalkboard"></i></div>
+                    <div class="blog-content">
+                        <span class="blog-date">Jan 10, 2025</span>
+                        <h3>How to Start Your First Robotics Project</h3>
+                        <p>A beginner's guide to choosing components and writing code...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                <div class="blog-card" data-aos="fade-right" data-aos-delay="200">
+                    <div class="blog-img"><i class="fas fa-microchip"></i></div>
+                    <div class="blog-content">
+                        <span class="blog-date">Jan 5, 2025</span>
+                        <h3>AI Meets Robotics: The Next Frontier</h3>
+                        <p>How large language models are revolutionizing robot control...</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Got Questions?</span>
+                <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do I need prior coding experience?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Not at all! We have courses for absolute beginners starting with block-based programming.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you provide hardware kits?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We ship robotics kits worldwide. Virtual simulator also available.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Is there a certificate after completion?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! You'll receive a verified certificate from NeoRobotics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Start Your <span class="gradient-text">Journey</span> Today</h2>
+                <p class="section-subtitle">All enquiries are stored in our database</p>
+            </div>
+            <div class="contact-wrapper" data-aos="zoom-in">
+                <div class="contact-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> Visit Our Campus</h3>
+                    <p>123 Innovation Drive, Silicon Valley, CA 94025</p>
+                    <h3><i class="fas fa-phone-alt"></i> Call Us</h3>
+                    <p>+1 (888) 123-ROBO</p>
+                    <h3><i class="fas fa-envelope"></i> Email</h3>
+                    <p>hello@neorobotics.com</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Full Name" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email Address" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="form-group">
+                        <select id="courseInterest">
+                        <option value="">Select Course Interest</option>
+                        <option>RoboKids</option>
+                        <option>AI & ROS Mastery</option>
+                        <option>Industrial Automation</option>
+                        <option>Embedded Systems</option>
+                    </select>
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" rows="4" placeholder="Your Message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary submit-btn">
+                    <span>Send to Database</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+                    <div id="formStatus"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-wrapper" data-aos="fade-up">
+                <h3>Subscribe to Our Newsletter</h3>
+                <p>Get the latest robotics news and course updates delivered to your inbox</p>
+                <div class="newsletter-form">
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email">
+                    <button id="newsletterBtn">Subscribe <i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div id="newsletterStatus"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo"><i class="fas fa-microchip"></i> NeoRobotics</div>
+                    <p>Full-stack robotics platform with Flask backend and SQLite database.</p>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-database"></i> SQLite Database</p>
+                        <p><i class="fas fa-code"></i> Flask REST API</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#courses">Courses</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>API Endpoints</h4>
+                    <a href="/api/enquiries" target="_blank">View Enquiries</a>
+                    <a href="/api/subscribers" target="_blank">View Subscribers</a>
+                    <a href="/api/enrollments" target="_blank">View Enrollments</a>
+                    <a href="/api/stats" target="_blank">View Stats</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NeoRobotics Academy | Full-Stack Project with Flask + SQLite</p>
+                <p class="developer-credit">WTL Mini Project | Database Powered</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
